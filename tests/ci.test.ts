@@ -28,10 +28,10 @@ it('.tool-versions の版を使う', () => {
   expect(workflow).not.toMatch(/node-version:|version:\s*\d/);
 });
 
-it('Node.js 26.13.0 と @types/node のメジャーを揃える', () => {
+it('Node.js 26.15.1 と @types/node のメジャーを揃える', () => {
   const root = join(import.meta.dirname, '..');
   const tools = readFileSync(join(root, '.tool-versions'), 'utf8');
-  expect(tools).toMatch(/^nodejs 26\.13\.0$/m);
+  expect(tools).toMatch(/^nodejs 26\.15\.1$/m);
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
     devDependencies: { '@types/node': string };
   };
